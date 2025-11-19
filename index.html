@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icarus Cookies</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <header>
+        <img src="Imagens\ICAROS-removebg-preview.png" alt="Logo Icarus Cookies" class="logo">
+        <nav>
+            <ul>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#simulador">Simulador</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h1>Bem-vindo à Icarus Cookies</h1>
+        <p>Cookies artesanais e palhas italianas de outro mundo!</p>
+    </section>
+
+   <!-- ===== PRODUTOS ===== -->
+<main>
+    <section id="produtos" class="produtos-section">
+        <h2>Nossos Produtos</h2>
+
+        <div class="produtos-container">
+
+            <div class="card">
+                <img src="Imagens\Cookie Classic.jpeg" alt="Cookie Classic">
+                <h3>Cookie Classic</h3>
+                <p>O tradicional cookie artesanal, crocante por fora e macio por dentro.</p>
+            </div>
+
+            <div class="card">
+                <img src="Imagens\Cookie Oreo.jpeg" alt="Cookie Oreo">
+                <h3>Cookie Oreo</h3>
+                <p>Cookie recheado com pedaços de Oreo — uma explosão de sabor!</p>
+            </div>
+
+            <div class="card">
+                <img src="Imagens\Palha tradicional.JPG" alt="Palha Italiana Tradicional">
+                <h3>Palha Italiana Tradicional</h3>
+                <p>A clássica palha italiana feita com chocolate nobre.</p>
+            </div>
+
+            <div class="card">
+                <img src="Imagens\Palha chocolate.JPG" alt="Palha Italiana de Chocolate">
+                <h3>Palha Italiana Chocolate</h3>
+                <p>Versão ainda mais chocolatuda para quem ama intensidade.</p>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+
+        <section id="sobre" class="sobre-section">
+            <h2>Sobre Nós</h2>
+            <p>A Icarus Cookies nasceu da paixão por doces artesanais. Assim como Ícaro voou alto, queremos elevar o padrão do sabor!</p>
+        </section>
+
+        <section id="simulador" class="simulador-section">
+            <h2>Simulador de Compra</h2>
+
+            <form id="formSimulador">
+                <label for="produto">Escolha o produto:</label>
+                <select id="produto"> <!--o js vai preencher, por isso está vazio-->
+
+                </select>
+
+                <label for="quantidade">Quantidade:</label>
+                <input type="number" id="quantidade" min="1" required>
+
+                <button type="submit">Calcular Total</button>
+            </form>
+
+            <p id="resultado" class="resultado"></p>
+        </section>
+
+        <!-- ===== FORMULÁRIO DE CONTATO ===== -->
+        <section id="contato" class="contato-section">
+            <h2>Faça Seu Pedido</h2>
+
+            <form id="formContato">
+                <input type="text" id="nome" placeholder="Seu nome" required>
+                <input type="tel" id="telefone" placeholder="Telefone" required>
+                <textarea id="mensagem" placeholder="Seu pedido ou mensagem" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+
+            <p id="msgContato"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Icarus Cookies — Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

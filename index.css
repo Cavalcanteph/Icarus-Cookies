@@ -1,0 +1,288 @@
+:root {
+    --cor-texto-principal: #3E2723;   /* Marrom Café (Texto e Títulos) */
+    --cor-destaque-azul: #458B88;     /* Azul Petróleo (Túnica/Header) */
+    --cor-botao: #A0522D;             /* Marrom Couro (Botões) */
+    --cor-botao-hover: #87421F;       /* Tom mais escuro para hover */
+    --cor-fundo-site: #FFF8E7;        /* Creme Suave (Fundo Geral) */
+    --cor-card-bg: #FFFFFF;           /* Branco para destacar produtos */
+    --cor-dourado: #D28F3C;           /* Dourado Cookie (Detalhes) */
+
+    /* Espaçamentos e Bordas */
+    --borda-radius: 8px;
+    --sombra: 0 4px 10px rgba(62, 39, 35, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: var(--cor-fundo-site);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+
+header {
+    background-color: var(--cor-destaque-azul);
+    padding: 1rem 5%; /* 5% de margem lateral */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; /* Mantém o menu no topo ao rolar */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    height: 150px; /* Tamanho controlado da logo */
+    width: auto;
+    transition: transform 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05); /* Pequeno zoom ao passar o mouse */
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s;
+    position: relative;
+}
+
+/* Efeito de sublinhado dourado ao passar o mouse */
+nav a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--cor-dourado);
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+}
+
+nav a:hover {
+    color: var(--cor-dourado);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.banner {
+    background: linear-gradient(rgba(62, 39, 35, 0.7), rgba(69, 139, 136, 0.7)), url('banner-bg.jpg'); 
+    /* Nota: Se não tiver imagem de fundo, o gradiente servirá como fundo */
+    background-color: var(--cor-texto-principal); /* Fallback */
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: center;
+    padding: 4rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.banner h1 {
+    font-family: 'Georgia', serif; 
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.banner p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+   4. Estrutura Principal e Seções
+   ========================================= */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+section {
+    margin-bottom: 4rem; /* Espaço entre seções */
+    padding-top: 2rem; /* Para compensar o menu sticky ao clicar no link */
+}
+
+h2 {
+    text-align: center;
+    color: var(--cor-destaque-azul);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--cor-dourado);
+    display: inline-block;
+    padding-bottom: 5px;
+    /* Centralizar o bloco do título */
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+.produtos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--cor-card-bg);
+    border-radius: var(--borda-radius);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    text-align: center;
+    padding-bottom: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #eee;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(62, 39, 35, 0.2);
+    border-color: var(--cor-dourado);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;     
+    object-fit: contain; /* Mostra a imagem inteira */
+    background-color: #fff; 
+    padding: 10px;       
+}
+
+.card h3 {
+    margin: 1rem 0 0.5rem;
+    color: var(--cor-texto-principal);
+}
+
+.card p {
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+
+.sobre-section p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+
+form {
+    background-color: var(--cor-card-bg);
+    padding: 2rem;
+    border-radius: var(--borda-radius);
+    box-shadow: var(--sombra);
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-weight: bold;
+    color: var(--cor-texto-principal);
+}
+
+input, select, textarea {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: var(--borda-radius);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cor-destaque-azul);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+button {
+    background-color: var(--cor-botao);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: var(--borda-radius);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--cor-botao-hover);
+    transform: translateY(-2px);
+}
+
+.resultado {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--cor-destaque-azul);
+    min-height: 1.6em; /* Evita que a tela "pule" quando o texto aparece */
+}
+
+
+footer {
+    background-color: var(--cor-texto-principal);
+    color: #D7CCC8; /* Bege acinzentado claro */
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-top: 5px solid var(--cor-dourado);
+}
+
+/* =========================================
+    Responsividade (Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul {
+        gap: 15px;
+        font-size: 0.9rem;
+    }
+    
+    .banner h1 {
+        font-size: 1.8rem;
+    }
+}
